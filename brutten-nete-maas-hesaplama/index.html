@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>2026 Brütten Nete Maaş Hesaplama | HesapVadi</title>
-
 <meta name="description" content="2026 yılı brütten nete maaş hesaplama: SGK, işsizlik primi, kümülatif gelir vergisi, asgari ücret istisnası ve 12 aylık net maaş tablosu.">
-
 <link rel="canonical" href="https://hesapvadi.com/brutten-nete-maas-hesaplama/">
 <link rel="stylesheet" href="../assets/style.css">
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2771450098334566"
+crossorigin="anonymous"></script>
 
 <style>
 .payform{
@@ -19,12 +20,10 @@ gap:14px;
 align-items:end;
 margin:20px 0
 }
-
 .payform label{
 font-weight:700;
 display:block
 }
-
 .payform input{
 display:block;
 padding:12px;
@@ -34,7 +33,6 @@ margin-top:6px;
 font:inherit;
 max-width:100%
 }
-
 .payform button{
 padding:13px 22px;
 border:0;
@@ -45,20 +43,17 @@ font:inherit;
 font-weight:bold;
 cursor:pointer
 }
-
 .paytable{
 width:100%;
 border-collapse:collapse;
 min-width:790px
 }
-
 .paytable th,
 .paytable td{
 border-bottom:1px solid #dbe4ee;
 padding:9px;
 text-align:right
 }
-
 .paytable th:first-child,
 .paytable td:first-child{
 text-align:left;
@@ -68,16 +63,13 @@ left:0;
 background:#fff;
 z-index:1
 }
-
 .paytable th{
 background:#eaf3ff
 }
-
 .paytable th:first-child{
 background:#eaf3ff;
 z-index:2
 }
-
 /* CLS iyilestirmesi */
 .scroll{
 overflow-x:auto;
@@ -85,11 +77,9 @@ min-height:560px;
 max-width:100%;
 scrollbar-gutter:stable
 }
-
 .paytable tbody tr{
 height:42px
 }
-
 .paybox{
 padding:16px;
 background:#eaf3ff;
@@ -97,38 +87,31 @@ border-radius:10px;
 margin:16px 0;
 min-height:100px
 }
-
 .error{
 color:#9b1717;
 font-weight:bold
 }
-
 /* Erisilebilirlik iyilestirmesi */
 .crumb{
 color:#243047
 }
-
 .crumb a{
 color:#164c7e;
 text-decoration:underline;
 text-underline-offset:3px
 }
-
 .crumb a:hover,
 .crumb a:focus-visible{
 color:#092f54;
 text-decoration-thickness:2px
 }
-
 @media(max-width:600px){
 .payform input{
 width:100%
 }
-
 .paytable{
 font-size:13px
 }
-
 .scroll{
 min-height:560px
 }
@@ -137,7 +120,6 @@ min-height:560px
 </head>
 
 <body>
-
 <header class="top">
 <div class="wrap">
 <a class="brand" href="../">Hesap<span>Vadi</span></a>
@@ -151,15 +133,12 @@ min-height:560px
 </header>
 
 <main class="wrap">
-
 <div class="crumb">
 <a href="../">Ana sayfa</a> / Brütten Nete Maaş
 </div>
 
 <article class="content card">
-
 <span class="tag">2026 • 4/a standart çalışan</span>
-
 <h1>2026 Brütten Nete Maaş Hesaplama</h1>
 
 <p>Aylık sabit brüt maaşınızı girerek 2026 yılı için tahmini net maaşınızı, SGK ve vergi kesintilerini, ocak-aralık tablosunu hesaplayın.</p>
@@ -206,7 +185,6 @@ Hesaplama için butona basın.
 <p>2027 hesaplaması bu sürümde bulunmaz. Emekli çalışan, kamu personeli, eksik gün, engellilik indirimi, özel sigorta, BES, prim/ikramiye, yemek-yol yardımı, ek vergi istisnaları, önceki işverenden devreden matrah ve dönemsel ücret değişiklikleri hesaplanmaz. Net tutar resmî bordro yerine geçmez. Yıl başından itibaren aynı işverende aynı brüt maaşla çalışıldığı varsayılır.</p>
 
 <h2>Kaynaklar</h2>
-
 <ul>
 <li><a href="https://www.csgb.gov.tr/Media/gm2fekds/asgari-%C3%BCcret-2026.pdf">Çalışma ve Sosyal Güvenlik Bakanlığı: 2026 asgari ücret</a></li>
 <li><a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/gelir-vergisi-tarifeleri/gelir-vergisi-tarifesi-2026.pdf">Gelir İdaresi Başkanlığı: 2026 vergi tarifesi</a></li>
@@ -234,7 +212,6 @@ Hesaplama için butona basın.
 <script>
 (()=>{
 'use strict';
-
 const MIN=33030,
 CAP=297270,
 STAMP=.00759,
@@ -253,7 +230,6 @@ fmt=new Intl.NumberFormat('tr-TR',{
 style:'currency',
 currency:'TRY'
 });
-
 const round=x=>Math.round((x+Number.EPSILON)*100)/100;
 
 function tax(x){
@@ -270,7 +246,6 @@ return round(total);
 function calc(gross){
 let cum=0,minCum=0;
 const out=[];
-
 for(let i=0;i<12;i++){
 const base=Math.min(gross,CAP),
 sgk=round(base*.14),
@@ -300,7 +275,6 @@ summary=document.getElementById('summary');
 
 form.addEventListener('submit',e=>{
 e.preventDefault();
-
 const v=document.getElementById('gross').value,
 gross=Number(v);
 
@@ -313,7 +287,6 @@ return;
 }
 
 msg.textContent='';
-
 const data=calc(gross);
 
 rows.innerHTML=data.map((r,i)=>
